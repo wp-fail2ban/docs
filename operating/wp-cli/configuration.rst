@@ -41,9 +41,10 @@ Set a value with either plain-text or JSON input:
    $ printf '%s\n' 'new-value' | wp fail2ban config set setting_name -
 
 Plain-text boolean values accept ``1``, ``true``, ``yes``, or ``on`` for true
-and ``0``, ``false``, ``no``, or ``off`` for false. Use JSON for arrays and
-other structured values. Omitting the value, or using ``-``, reads it from
-standard input.
+and ``0``, ``false``, ``no``, or ``off`` for false. Syslog facility settings
+accept a facility name or its integer value; an unknown name is an error. Use
+JSON for arrays and other structured values. Omitting the value, or using
+``-``, reads it from standard input.
 
 On Premium, ``config set`` normally saves the value used by the Settings UI.
 On Canonical and LTS it writes a constant to ``wp-config.php``. Pass
