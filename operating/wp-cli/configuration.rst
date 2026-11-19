@@ -49,9 +49,11 @@ On Premium, ``config set`` normally saves the value used by the Settings UI.
 On Canonical and LTS it writes a constant to ``wp-config.php``. Pass
 ``--wp-config`` on Premium to write the constant instead. A constant already
 controlling the setting prevents the saved Premium value from being changed;
-change that constant or deliberately use ``--wp-config``. Configuration
-commands operate at the network or installation level and do not accept
-``--blog_id``.
+change that constant or deliberately use ``--wp-config``.
+:ref:`WP_FAIL2BAN_USE_LOG_AUTH` and :ref:`WP_FAIL2BAN_USE_LOG_USER` are
+constant-only on every edition, so Premium must pass ``--wp-config`` for those
+names. Configuration commands operate at the network or installation level and
+do not accept ``--blog_id``.
 
 Writing ``wp-config.php`` requires a conventional, writable configuration file
 that the command can update safely. Back up or version the file, review the
