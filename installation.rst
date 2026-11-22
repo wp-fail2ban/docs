@@ -13,4 +13,5 @@ Choose the :ref:`about_editions` distribution that matches the release you inten
    installation/methods
    installation/wp-cli
    configuration/mu-plugins
+   installation/docker
    installation/verifying
