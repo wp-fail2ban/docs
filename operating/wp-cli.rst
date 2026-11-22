@@ -35,7 +35,7 @@ installation or site in the usual way.
      - Show the active edition, versions, logging facilities, and feature state.
      - All editions
    * - ``wp fail2ban config``
-     - List, read, and change configuration values.
+     - List, read, set, and unset configuration values.
      - All editions
    * - ``wp fail2ban quickstart``
      - Inspect and toggle QuickStart cards.

@@ -46,11 +46,25 @@ accept a facility name or its integer value; an unknown name is an error. Use
 JSON for arrays and other structured values. Omitting the value, or using
 ``-``, reads it from standard input.
 
-On Premium, ``config set`` normally saves the value used by the Settings UI.
-On Canonical and LTS it writes a constant to ``wp-config.php``. Pass
-``--wp-config`` on Premium to write the constant instead. A constant already
-controlling the setting prevents the saved Premium value from being changed;
-change that constant or deliberately use ``--wp-config``.
+Remove a saved Premium setting, or delete a constant from ``wp-config.php``:
+
+.. code-block:: console
+
+   $ wp fail2ban config unset block_user_enumeration
+   $ wp fail2ban config unset block_user_enumeration --wp-config
+
+On Premium, ``config set`` and ``config unset`` normally change the saved
+setting used by the Settings UI. On Canonical and LTS they write or delete a
+constant in ``wp-config.php``. Pass ``--wp-config`` on Premium to change the
+constant instead.
+
+A constant already controlling a setting blocks those Premium option changes.
+Pass ``--force`` to update or clear the saved setting while the constant still
+controls the effective value, then remove the constant when the staged setting
+should take effect. That avoids a window in which the previous option or the
+default becomes live between deleting the constant and saving the new value.
+``--force`` and ``--wp-config`` cannot be used together, and ``--force`` is
+valid only on Premium.
 :ref:`WP_FAIL2BAN_USE_LOG_AUTH` and :ref:`WP_FAIL2BAN_USE_LOG_USER` are
 constant-only on every edition, so Premium must pass ``--wp-config`` for those
 names. Configuration commands operate at the network or installation level and
